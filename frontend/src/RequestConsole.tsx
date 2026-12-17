@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleAlert, ArrowUpRight, RotateCcw, ShieldCheck, Square, Terminal, Download, Trash2, WrapText, CornerDownLeft } from 'lucide-react'
+import { CircleAlert, CornerDownLeft, Download, Eraser, RotateCcw, Send, ShieldCheck, Square, Terminal, WrapText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { HelpTip } from './ui/HelpTip'
 import { Select } from './ui/Select'
@@ -429,7 +429,7 @@ export function RequestConsole({
               : send
           }
         >
-          {sending ? <Square size={15} /> : <ArrowUpRight size={16} />}
+          {sending ? <Square size={15} /> : <Send size={16} />}
           {t(sending ? 'swagger.cancelRequest' : 'swagger.send')}
         </button>
         {!sending && <kbd className="request-shortcut" aria-hidden="true">{navigator.platform.includes('Mac') ? '⌘' : 'Ctrl'} <CornerDownLeft size={12} /></kbd>}
@@ -535,7 +535,7 @@ export function RequestConsole({
                   title={t('swagger.clearResponse')}
                   onClick={() => setResult(undefined)}
                 >
-                  <Trash2 size={15} />
+                  <Eraser size={15} />
                 </button>
               </div>
             </div>
