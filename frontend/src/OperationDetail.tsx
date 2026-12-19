@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState } from 'react'
-import { Check, ChevronRight, Download, TriangleAlert } from 'lucide-react'
+import { Check, ChevronRight, TriangleAlert, Upload } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { HelpTip } from './ui/HelpTip'
 import { actionIdentity, type APIGroup, operationLifecycle, type APIOperation, type Specification } from './contract'
@@ -140,7 +140,7 @@ export function OperationDetail({
           ) : <AuthorizationRequirements spec={spec} api={api} />}
           {api.protocol === 'innertop' && onExport && (
             <button type="button" className="operation-export" onClick={onExport} aria-haspopup="dialog">
-              <Download size={16} aria-hidden="true" />
+              <Upload size={16} aria-hidden="true" />
               {t('swagger.exportCurrent')}
             </button>
           )}
