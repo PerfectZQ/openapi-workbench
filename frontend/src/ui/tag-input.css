@@ -1,0 +1,79 @@
+.value-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 2px 2px 8px;
+  border-radius: 4px;
+  background: var(--border-light);
+  color: var(--text-heading);
+  font: var(--weight-regular) var(--ui-control)/var(--line-ui) var(--font-sans);
+}
+.value-tag > span { min-width: 0; overflow-wrap: anywhere; }
+.value-tag[data-invalid] { color: var(--danger); background: var(--danger-soft); }
+.value-tag > button,
+.tag-input > button.tag-input-action,
+.tag-input > button.tag-input-options {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+.value-tag > button { width: 20px; height: 20px; }
+.value-tag > button:hover:enabled,
+.tag-input > button:hover:enabled { background: var(--border); color: var(--text-heading); }
+.value-tag > button:focus-visible, .tag-input > button:focus-visible { outline-offset: -2px; }
+.tag-input {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding-inline: 6px 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  color: var(--text);
+  font: var(--weight-regular) var(--ui-control)/var(--line-ui) var(--font-sans);
+}
+.tag-input:has(input:focus) { border-color: var(--primary); outline: 3px solid var(--primary-soft); }
+.tag-input:has(input[aria-invalid="true"]) { border-color: var(--danger); }
+.tag-input > ul {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  max-height: 144px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  cursor: text;
+}
+.tag-input-entry { flex: 1 1 7em; min-width: 0; }
+.tag-input .tag-input-entry > input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 24px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  font: inherit;
+}
+.tag-input .tag-input-entry > input:focus-visible { outline: none; border: 0; }
+.tag-input-entry > input::placeholder { color: var(--text-tertiary); }
+.tag-input-options > span { display: none; }

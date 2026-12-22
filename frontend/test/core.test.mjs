@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { operations, publicSpecification, replacePathPrefix, initialDraft, prepareRequest, requestCurl, emptySettings, generateInnerTOP, innerTOPExportIssue } from '@api-explorer/react/core'
+import { tagValues } from '@api-explorer/react/ui/tag-values'
 
 const operation = {
   summary: 'Read inventory',
@@ -65,13 +66,18 @@ test('公共路径同时映射 REST 与 Action，InnerTOP 完全使用传入服�
   const action = operations(spec).find(api => api.action)
   const config = {
     serviceCode: 'inventory', group: 'stock', groupDescription: 'Inventory operations', version: '2026-10-22',
-    allowList: ['fulfillment'], qps: 25, timeout: 2000,
+    allowList: ['fulfillment', 'stock.read-v2', 'fulfillment', 'Stock_1'], qps: 25, timeout: 2000,
     sourcePathPrefix: '/gateway/stock', transportHeaders: ['X-Session-Key'],
     routes: [{ Region: 'test-region', BackendType: 'https', BackendValue: 'stock.internal', PublicPathPrefix: '/services/stock', ZtiBackendType: 'http' }],
   }
+  const services = tagValues(' fulfillment\tstock.read-v2\r\nfulfillment，Stock_1; \n')
+  assert.deepEqual(services, ['fulfillment', 'stock.read-v2', 'Stock_1'])
   const result = generateInnerTOP(spec, [action.key], config)
   assert.equal(result.ServiceCode, 'inventory')
-  assert.deepEqual(result.ApiList[0].ServiceACL.AllowList, ['fulfillment'])
+  assert.deepEqual(result.ApiList[0].ServiceACL.AllowList, ['fulfillment', 'stock.read-v2', 'Stock_1'])
+  for (const allowList of [tagValues(' , '), tagValues('fulfillment\ninvalid service'), tagValues(['a,b'])]) {
+    assert.throws(() => generateInnerTOP(spec, [action.key], { ...config, allowList }), error => error.code === 'acl')
+  }
   assert.equal(result.ApiList[0].Route[0].Path, '/services/stock/actions')
   assert.equal(result.ApiList[0].Route[0].BackendValue, 'stock.internal')
   assert.equal(innerTOPExportIssue(spec, action.key, config), undefined)

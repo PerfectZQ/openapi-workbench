@@ -1,4 +1,11 @@
 {
+  "tagInput.placeholder": "Press Enter to add a value or paste a list",
+  "tagInput.more": "Add another",
+  "tagInput.choose": "Choose {{label}}",
+  "tagInput.selected": "Selected items",
+  "tagInput.add": "Add {{label}}",
+  "tagInput.remove": "Remove {{label}}",
+  "tagInput.clear": "Clear all values",
   "codeEditor.JSONEditor.18bb78b8": "Node JSON Configuration",
   "codeEditor.JSONEditor.a0b38ee0": "Format JSON",
   "helpTip.5d17cf9f": "{{arg0}} details",

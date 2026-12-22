@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HelpTip } from './ui/HelpTip'
+import { TagInput } from './ui/TagInput'
+import { tagValues } from './ui/tag-values'
 import { CircleAlert, Download, X } from 'lucide-react'
 import { actionIdentity, operations, type APIOperation, type Specification } from './contract'
 import {
   ExportError,
   generateInnerTOP,
   innerTOPExportIssue,
+  invalidServiceName,
   type ExportOptions,
   type ExportRoute,
 } from './innertop'
@@ -66,12 +69,13 @@ export function InnerTOPExport({
       'innertop-export-limitations.json',
     )
   }
+  const allowList = useMemo(() => tagValues(config.allowList), [config.allowList])
   const preview = useMemo(() => {
     try {
       const parsed: unknown = JSON.parse(routes)
       if (!Array.isArray(parsed) || parsed.some((route) => !route || typeof route !== 'object'))
         throw new ExportError('routes')
-      const result = generateInnerTOP(spec, exportKeys, { ...config, routes: parsed as ExportRoute[] })
+      const result = generateInnerTOP(spec, exportKeys, { ...config, allowList, routes: parsed as ExportRoute[] })
       return { json: JSON.stringify(result, null, 2), error: '' }
     } catch (cause) {
       return {
@@ -82,7 +86,7 @@ export function InnerTOPExport({
             : t(cause instanceof SyntaxError ? 'swagger.exportError.routes' : 'swagger.exportError.schema'),
       }
     }
-  }, [spec, exportKeys, config, routes, t])
+  }, [spec, exportKeys, config, allowList, routes, t])
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
     const element = dialog.current!
@@ -241,18 +245,13 @@ export function InnerTOPExport({
                 />
               </label>
             </div>
-            <label className="api-field">
-              {t('swagger.allowList')}
-              <input
-                value={config.allowList.join(', ')}
-                onChange={(event) =>
-                  change(
-                    'allowList',
-                    event.target.value.split(',').map((value) => value.trim()),
-                  )
-                }
-              />
-            </label>
+            <div className="api-field">
+              <label htmlFor="innertop-services">{t('swagger.allowList')}</label>
+              <TagInput id="innertop-services" label={t('swagger.allowList')} value={config.allowList}
+                options={defaults.allowList.map(value => ({ value, label: value }))}
+                isInvalid={invalidServiceName} aria-invalid={!allowList.length || allowList.some(invalidServiceName)}
+                aria-describedby="innertop-export-status" onChange={items => change('allowList', items)} />
+            </div>
             <details>
               <summary>{t('swagger.routes')}</summary>
               <div className="heading-with-help">

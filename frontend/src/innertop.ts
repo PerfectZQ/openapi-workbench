@@ -68,12 +68,16 @@ function schemaReference(schema: Schema): string | undefined {
   return schema.$ref ?? (schema.allOf?.length === 1 ? schemaReference(schema.allOf[0]) : undefined)
 }
 
+export function invalidServiceName(name: string) {
+  return !/^[\w.-]+$/.test(name)
+}
+
 export function generateInnerTOP(spec: Specification, selected: string[], config: ExportOptions) {
   if (!selected.length) throw new ExportError('selection')
   if (!/^[a-zA-Z][\w-]*$/.test(config.serviceCode) || !/^[a-zA-Z][\w-]*$/.test(config.group)) throw new ExportError('identity')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.version) || Number.isNaN(Date.parse(config.version)) || new Date(config.version).toISOString().slice(0, 10) !== config.version) throw new ExportError('version')
   if (!Number.isInteger(config.qps) || config.qps <= 0 || !Number.isInteger(config.timeout) || config.timeout <= 0) throw new ExportError('limits')
-  if (!config.allowList.length || config.allowList.some(value => !/^[\w.-]+$/.test(value))) throw new ExportError('acl')
+  if (!config.allowList.length || config.allowList.some(invalidServiceName)) throw new ExportError('acl')
   if (!config.routes.length || new Set(config.routes.map(route => route.Region)).size !== config.routes.length) throw new ExportError('routes')
   for (const route of config.routes) {
     if (typeof route.Region !== 'string' || typeof route.BackendValue !== 'string' || typeof route.PublicPathPrefix !== 'string' ||

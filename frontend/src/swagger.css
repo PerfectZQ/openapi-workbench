@@ -1014,7 +1014,7 @@
   color: var(--text-secondary);
   margin-bottom: 16px;
 }
-.api-field input,
+.api-field > input,
 .api-field textarea {
   min-width: 0;
   width: 100%;
@@ -1027,6 +1027,7 @@
   font: inherit;
   font-size: var(--ui-control);
 }
+.api-field > .tag-input { min-height: 40px; }
 .api-field textarea {
   font-family: var(--api-font-code);
   resize: vertical;
